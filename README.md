@@ -5,7 +5,7 @@
     The Talking Dead
 </h1>
 
-<h4 align="center">Where do people die the oldest in France? Predicting age at death from 650,000 INSEE death records ⚰️</h4>
+<h4 align="center">Where do people die the oldest in France? Predicting age at death from 100,000 INSEE death records ⚰️</h4>
 
 <p align="center">
   <a href="#-roadmap">Roadmap</a> •
@@ -56,7 +56,7 @@ $ git clone https://github.com/matisbyar/the-talking-dead.git
 $ cd the-talking-dead
 
 # Install the dependencies
-$ pip install pandas numpy scikit-learn matplotlib seaborn jupyter
+$ pip install pandas numpy scipy scikit-learn matplotlib seaborn jupyter
 
 # Open the notebook
 $ jupyter notebook projet_the_talking_dead.ipynb
@@ -91,7 +91,7 @@ People listed in INSEE's **opposition file** are removed. We keep **no last name
    - the season of death;
    - the share of people living outside ordinary households, which flags nursing homes;
    - the town's death and birth rates, its median income, and more.
-4. **Split**: 60 / 20 / 20, stratified on age deciles. The test set is used only once.
+4. **Split**: 60 / 20 / 20, stratified on age deciles. The test set is never used to choose a model or a setting: we score the baselines on it, then the final models.
 5. **Pipelines**: a `ColumnTransformer` with median imputation plus a missing-value indicator, `StandardScaler` and `OneHotEncoder`. Each step is fitted on the training data only.
 6. **Evaluation**: RMSE, MAE and R². We use 5-fold cross-validation with the same folds for every model, then score each model on the validation and test sets.
 
