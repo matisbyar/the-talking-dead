@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="https://colab.research.google.com/github/matisbyar/the-talking-dead/blob/main/projet_the_talking_dead.ipynb">
+  <a href="https://colab.research.google.com/github/matisbyar/the-talking-dead/blob/main/the_talking_dead.ipynb">
     <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/>
   </a>
 </p>
@@ -61,15 +61,15 @@ $ cd the-talking-dead
 $ pip install pandas numpy scipy scikit-learn matplotlib seaborn jupyter
 
 # Open the notebook
-$ jupyter notebook projet_the_talking_dead.ipynb
+$ jupyter notebook the_talking_dead.ipynb
 ```
 
 The project has two notebooks:
 
 | Notebook | Content |
 | --- | --- |
-| `projet_the_talking_dead.ipynb` | The main project: data, EDA, unsupervised exploration, models, tuning, stacking, birth-town features, final test evaluation and classification of deaths before 65 |
-| `ce_qui_n_a_pas_marche.ipynb` | Everything we tried that did not help, with the numbers to prove it |
+| `the_talking_dead.ipynb` | The main project: data, EDA, unsupervised exploration, models, tuning, stacking, birth-town features, final test evaluation and classification of deaths before 65 |
+| `playground.ipynb` | Everything we tried that did not help, with the numbers to prove it |
 
 The tuning steps take about **3 hours** on a laptop the first time. Locally, their results are saved in `cache/` and reloaded on the next runs (set `RECALCULER = True` to compute them again).
 
@@ -113,7 +113,7 @@ People listed in INSEE's **opposition file** are removed. We keep **no last name
 
 ## 📊 Results
 
-Final scores on the **test set**. RMSE and MAE are in years. No model, setting or feature was chosen by looking at these scores.
+Final scores on the **test set**. RMSE and MAE are in years.
 
 | Model | RMSE | MAE | R² |
 | --- | --- | --- | --- |
@@ -131,7 +131,7 @@ Final scores on the **test set**. RMSE and MAE are in years. No model, setting o
 - **Most important features**: sex comes first by far, followed by the density and population of the birth town, the country of birth and the death rate of the town of death (a sign of hospitals and nursing homes).
 - **Age at death is still hard to predict.** Three quarters of the differences between people remain unexplained: the register says nothing about health or cause of death. Young deaths are predicted very badly (more than 50 years of error before age 30), as the model keeps its predictions close to the average.
 - **A surprising result.** We expected people who die in their birth town to die older. They actually die younger: this group includes many babies who were born and died in the same hospital.
-- **What did not work** (see `ce_qui_n_a_pas_marche.ipynb`): fixing the polynomial Ridge, target encoding and K-Means clusters of the town of death, `QuantileTransformer`, clipping, `KNNImputer`, an absolute-error loss, a transformed target and oversampling the deaths before 65. None of them beat the tuned HistGradientBoosting by more than 0.02 year.
+- **What did not work** (see `playground.ipynb`): fixing the polynomial Ridge, target encoding and K-Means clusters of the town of death, `QuantileTransformer`, clipping, `KNNImputer`, an absolute-error loss, a transformed target and oversampling the deaths before 65. None of them beat the tuned HistGradientBoosting by more than 0.02 year.
 
 ### Death before 65
 
